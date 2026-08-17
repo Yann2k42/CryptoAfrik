@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Crypto Afrique | Annuaire d'exchange Crypto</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="logo.png" alt="Crypto Afrik" class="logo-img">
+            <div>
+                <h1>CryptoAfrik</h1>
+                <p>Annuaire des exchanges crypto en Afrique</p>
+            </div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="#exchange"><i class="fas fa-exchange-alt"></i> Exchange</a></li>
+            <li><a href="#ajouter"><i class="fas fa-plus-circle"></i> Ajouter</a></li>          
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="#soutenir"><i class="fas fa-heart"></i> Soutenir</a></li>
+            <li><a href="#communaute"><i class="fab fa-telegram"></i> </a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- section accueil -->
+<section id="accueil" class="hero">
+    <div class="hero-content">
+        <h2>Annuaire des meilleurs exchanges <br> crypto en Afrique</h2>
+        <p>Achetez et vendez du Bitcoin, USDT, Ethereum... sur les plateformes locales sécurisées.</p>
+        <div class="btn-group">
+            <a href="#exchange" class="btn-primary"><i class="fas fa-arrow-right"></i> Explorer les exchanges</a>
+            <a href="https://t.me/CRYPTO_AFRIK" class="btn-outline"><i class="fab fa-telegram"></i>Canal Telegram</a>
+        </div>
+    </div>
+</section>
+
+<!-- Exchange section (liste dynamique) -->
+<section id="exchange" class="section">
+    <div class="section-title"><i class="fas fa-list-ul"></i> Top exchanges crypto - Afrique</div>
+    <div class="exchange-grid" id="exchangeList"></div>
+</section>
+
+<!-- Ajouter (formulaire) -->
+<section id="ajouter" class="section">
+    <div class="section-title"><i class="fas fa-plus-circle"></i> Ajouter un Exchange</div>
+    <div class="form-card">
+       <div class="info-paid">
+          <i class="fas fa-check-circle"></i>
+             <span>
+                <strong>✅ Ajout Gratuit :</strong> …<br><br>
+                <strong>📋 Règle d'acceptation</strong><br><br>
+                    • L'exchange doit être opérationnel et fournir toutes les informations requises.<br><br>
+                    • L'exchange doit disposer d'un système d'affiliation basé uniquement sur des liens de parrainage. <br><br>
+                    • Les demandes incomplètes seront refusées.<br><br>
+               <strong>💡 Classement :</strong> L’ordre d’affichage des Exchanges est aléatoire. Une <strong>sponsorisation</strong> est possible – <a href="#contact" class="inline-link">contactez-nous</a> pour plus d’informations.
+           </span>
+      </div>
+        <form id="exchangeForm">
+            <!-- Identité -->
+            <div class="form-group">
+                <label>Nom de l'exchange *</label>
+                <input type="text" id="exName" placeholder="Ex: Yellow Card, Busha, Quidax..." minlength="2" maxlength="100" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-link"></i> Lien du site officiel *</label>
+                <input type="url" id="exWebsite" placeholder="https://exchange.com" minlength="10" maxlength="200" required>
+            </div>
+            <div class="form-group">
+                <label>Pays / Zone de service *</label>
+                <input type="text" id="exRegion" placeholder="Nigeria, Ghana, Afrique du Sud, panafricain" required>
+            </div>
+
+            <!-- Cryptos supportées : champ texte libre -->
+            <div class="form-group">
+                <label>Cryptos supportées *</label>
+                <input type="text" id="exCryptos" placeholder="BTC, USDT, ETH, BNB, SOL..." required>
+                <small>Séparez chaque crypto par une virgule.</small>
+            </div>
+
+            <!-- Moyens de paiement : champ texte libre -->
+            <div class="form-group">
+                <label>Moyens de paiement *</label>
+                <input type="text" id="exPayments" placeholder="Orange Money, MTN MoMo, Wave, Virement bancaire, Carte" required>
+                <small>Séparez chaque moyen par une virgule.</small>
+            </div>
+
+            <!-- Achat minimum -->
+            <div class="form-group">
+                <label>Achat minimum sur votre plateforme (USDT/USDC) *</label>
+                <input type="text" id="exMinDeposit" placeholder=" Ex: 6500 F ">
+            </div>
+
+            <!-- Lien réseau social -->
+            <div class="form-group">
+                <label>Lien d'un réseau social (Facebook, Twitter, etc.) *</label>
+                <input type="url" id="exSocial" placeholder="https://example.com">
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label>Description courte (avantages, paires, frais) *</label>
+                <textarea id="exDesc" rows="3" placeholder="Décrivez l'exchange, frais, sécurité..." minlength="20" maxlength="1000" required></textarea>
+                <small>1000 mots max.</small>
+            </div>
+
+            <!-- Contact du soumetteur -->
+            <div class="form-group">
+                <label>Votre numéro WhatsApp (avec indicatif) *</label>
+                <input type="tel" id="userPhone" placeholder="+221 77 123 45 67" required>
+            </div>
+
+            <button type="submit" class="btn-telegram">
+                <i class="fab fa-telegram"></i> Envoyer la demande sur Telegram
+            </button>
+        </form>
+        <p class="form-disclaimer">⚠️ Après envoi, notre équipe valide votre demande. Votre exchange sera ajouté sous 48h.</p>
+    </div>
+</section>
+
+<!-- Section Contact simplifiée -->
+<section id="contact" class="section contact-section">
+    <div class="section-title">
+        <i class="fab fa-telegram"></i> Contact & Partenariat
+    </div>
+    
+    <div class="contact-container">
+        <div class="services-cards">
+            <div class="service-card service-partner">
+                <i class="fas fa-handshake"></i>
+                <h4>Partenariat</h4>
+                <p>Collaboration, affiliation, mise en avant</p>
+            </div>
+            <div class="service-card service-support">
+                <i class="fab fa-telegram"></i>
+                <h4>Support Telegram</h4>
+                <p>Aide, questions, signalement</p>
+            </div>
+        </div>
+
+        <div class="form-card contact-form-card">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> Objet *</label>
+                    <input type="text" id="contactObjet" placeholder="Ex: Partenariat, Support, Publicité, Question..." minlength="3" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-comment-dots"></i> Message *</label>
+                    <textarea id="contactMessage" rows="5" placeholder="Décrivez votre demande... (2000 mots max)" minlength="10" maxlength="2000" required></textarea>
+                </div>
+                <button type="submit" class="btn-contact-submit">
+                    <i class="fab fa-telegram"></i> Envoyer la demande
+                </button>
+            </form>
+            <p class="contact-info">Réponse sous 24h maximum via Telegram</p>
+        </div>
+    </div>
+</section>
+
+<!-- Soutenir (don crypto) -->
+<section id="soutenir" class="section">
+    <div class="section-title"><i class="fas fa-hand-holding-usd"></i> Soutenir Crypto Afrique (Dons)</div>
+    <div class="donate-grid" id="donateContainer"></div>
+    <p class="donate-text">Les dons contribuent à maintenir la plateforme et référencer plus d'exchanges locaux.</p>
+</section>
+
+<!-- Section Communauté Telegram -->
+<section id="communaute" class="section communaute-section">
+    <div class="section-title">
+        <i class="fab fa-telegram"></i> Rejoignez notre communauté
+    </div>
+    <div class="communaute-container">
+        <p class="communaute-description">
+            Restez informé des nouveaux exchanges, actualités crypto et échanges avec la communauté.
+        </p>
+        <a href="https://t.me/CRYPTO_AFRIK" target="_blank" class="btn-communaute">
+            <i class="fab fa-telegram"></i>
+            Rejoindre le canal Telegram
+        </a>
+        <p class="communaute-features">
+            📢 Actualités · 💬 Échanges · 📊 Nouveaux exchanges
+        </p>
+    </div>
+</section>
+
+<!-- Bannière partenaire Thrill.com -->
+<div class="thrill-banner">
+    <div class="thrill-banner-container">
+        <div class="thrill-content">
+            <div class="thrill-logo">
+                <img src="thrill.jpg" alt="Thrill.com" class="thrill-logo-img">
+            </div>
+            <div class="thrill-info">
+                <p class="thrill-partner-label">PARTENAIRE</p>
+                <h3 class="thrill-title">Paris sportifs & Casino Crypto</h3>
+                <p class="thrill-description">Dépôt et retrait en USDT, Tron, BNB, etc...</p>
+                <a href="https://thrill.com/?r=Crypto-Afrique" target="_blank" rel="sponsored noopener noreferrer" class="thrill-cta">
+                    <span></span> Jouer sur Thrill <span>🚀</span>
+                </a>
+                <p class="thrill-disclaimer">Thrill · Jouez responsable · 18+</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 CryptoAfrik - Annuaire des exchanges crypto en Afrique</p>
+    <p class="footer-transparence"><i class="fas fa-shield-alt"></i> Transparence totale · Liste mise à jour régulièrement</p>
+    <p class="footer-links">Vous avez un exchange ? <a href="#ajouter" class="footer-link">Ajoutez-le</a> · Partenariat : <a href="#contact" class="footer-link">Contactez-nous</a></p>
+</footer>
+
+<!-- Custom JS -->
+<script src="script.js" charset="UTF-8"></script>
+
+</body>
+</html>
